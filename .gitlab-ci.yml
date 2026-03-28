@@ -1,0 +1,32 @@
+stages:
+  - lint
+  - test
+
+lint:
+  stage: lint
+  image: node:latest
+  script:
+    - npm install
+    - npm run eslint
+  only:
+    - master
+    - main
+    - unit_tests
+    - merge_requests
+
+test:
+  stage: test
+  image: node:latest
+  script:
+    - npm install
+    - npm test
+  only:
+    - master
+    - main
+    - unit_tests
+    - merge_requests
+  artifacts:
+    paths:
+      - coverage/
+    expire_in: 1 week
+  coverage: '/All files\s*\|\s*(\d+(?:\.\d+)?)/'

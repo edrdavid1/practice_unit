@@ -5,7 +5,7 @@
  * @param {Object} correctAnswers - Correct answers in the same format.
  * @returns {boolean} Returns true if all answers are correct, and false if at least one answer is incorrect.
  */
-function checkStudentKnowledge(studentAnswers, correctAnswers) {
+export function checkStudentKnowledge(studentAnswers, correctAnswers) {
   const studentKeys = Object.keys(studentAnswers);
   const correctKeys = Object.keys(correctAnswers);
 
@@ -13,13 +13,10 @@ function checkStudentKnowledge(studentAnswers, correctAnswers) {
     return false;
   }
 
-  for (let i = 0; i < studentKeys.length; i++) {
-    if (studentKeys[i] !== correctKeys[i]) {
+  for (const key of studentKeys) {
+    if (!(key in correctAnswers)) {
       return false;
     }
-  }
-
-  for (let key of studentKeys) {
     if (studentAnswers[key] !== correctAnswers[key]) {
       return false;
     }
